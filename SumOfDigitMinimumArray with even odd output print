@@ -1,0 +1,27 @@
+// // It finds the smallest number in an input array, 
+// computes the sum of its digits, and returns 1 if the sum is even or 0 if the sum is odd.
+//  I’ll explain the code in detail, focusing on its logic, 
+//  execution with the given test case ar = {123, 34, 56, 78, 89}, 
+
+
+public class SumOfDigitMinimumArray {
+    public static int sumOfDigitminimum(int a[]) {
+        int min = a[0];
+        for (int num : a) {
+            if (num < min) {
+                min = num;
+            }
+        }
+        int sumDigit = 0;
+        while (min > 0) {
+            sumDigit += min % 10;
+            min /= 10;
+        }
+        return (sumDigit % 2 == 0) ? 1 : 0;
+    }
+
+    public static void main(String[] args) {
+        int ar[] = { 123, 35, 56, 78, 89 };
+        System.out.println(sumOfDigitminimum(ar));
+    }
+}
